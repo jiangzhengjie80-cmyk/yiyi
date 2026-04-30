@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.js?__path=:path*"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": [
+        "index.html",
+        "app.js",
+        "styles.css",
+        "data/collection.json"
+      ],
+      "maxDuration": 30
+    }
+  }
+}
